@@ -46,28 +46,28 @@ public class ImportService
         return await response.Content.ReadAsStringAsync();
     }
 
-    public string Ping(string host)
-    {
-            // Validera indata – tillåt endast bokstäver, siffror, punkter och bindestreck
+public string Ping(string host)
+{
+    // Validate input
     if (!System.Text.RegularExpressions.Regex.IsMatch(host, @"^[a-zA-Z0-9.-]+$"))
     {
         throw new ArgumentException("Invalid host format");
     }
-        var process = new Process
-        {
-            StartInfo = new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = "/c ping -n 2 " + host,
-                RedirectStandardOutput = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            }
-        };
 
-        process.Start();
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit(5000);
-        return output;
-    }
+    var process = new Process
+    {
+        StartInfo = new ProcessStartInfo("ping")
+        {
+            ArgumentList = { "-n", "2", host },  // ← NY safer metod!
+            RedirectStandardOutput = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        }
+    };
+
+    process.Start();
+    var output = process.StandardOutput.ReadToEnd();
+    process.WaitForExit(5000);
+    return output;
+}
 }
