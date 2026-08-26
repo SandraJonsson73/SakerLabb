@@ -3,7 +3,7 @@
 *Kunskapskontroll 2, IT-säkerhet för utvecklare. Fyll i mallen och lämna in som PDF tillsammans med länken till ditt repo. Riktlängd två till tre sidor.*
 
 **Namn:** Sandra Jonsson
-**Datum:**
+**Datum:** 2026-08-26
 **Repo (länk till din fork):** https://github.com/SandraJonsson73/SakerLabb.git
 **Applikation som analyserades:** SäkerLabb Support
 
@@ -13,7 +13,15 @@
 
 Beskriv i några meningar vilken app du analyserade, vad den gör och hur du genomförde analysen. Ange vilka verktyg du använde och hur du körde dem (CodeQL default setup med språk C#, ZAP passiv och aktiv skanning mot vilken adress).
 
-*Skriv här.*
+Applikationen som analyserades är **SakerLabb Support** - ett internt ärendesystem byggt i ASP.NET Core 10.0. Appen tillhandahåller funktioner för tickethantering, filöverföring, användarhantering och diagnostiska verktyg.
+
+Analysen genomfördes med två metodiker:
+
+**Statisk analys (CodeQL):** GitHub CodeQL aktiverades med default setup för C#-språk på huvudbranchen. Denna körning identifierade fynd som unsafe deserialization, command injection och andra kodkvalitetsproblem.
+
+**Dynamisk analys (ZAP):** OWASP ZAP kördes som aktiv scanner mot den lokalt körande applikationen på `http://localhost:5080`. Skanningen identifierade runtime-sårbarheter såsom reflected XSS, open redirect och felkonfiguration.
+
+Tillsammans gav dessa metoder en komplett säkerhetsbild av både kod och runtime-beteende.
 
 ---
 
@@ -127,18 +135,30 @@ Bevis efter: bilder/Fynd-3-Efter.png
 ### Åtgärd 3
 
 ```
-Fynd:
-Plats:
-Bevis före:
-Bedömning:
-Åtgärd:
-Bevis efter:
+Fynd:        Fynd 4 (External Redirect, CWE-601)
+Plats:       SakerLabb.Web/Controllers/AccountController.cs:33
+Bevis före:  bilder/Fynd-4.png även bilder/Fynd-4-Fore.png
+Bedömning:   Verkligt fynd - returnUrl validerades inte före omdirigering
+Åtgärd:      Lade till validering med Url.IsLocalUrl() för lokal omdirigering. Commit: ac40f50
+Bevis efter: bilder/Fynd-4-Efter.png
 ```
-
----
 
 ## 5. Eventuella bortval
 
 Om du valt att inte åtgärda ett fynd, skriv ned tre saker per bortval: risken, motivet och den kompenserande kontrollen. Sätt gärna ett datum för omprövning.
 
-*Skriv här, eller skriv "inga bortval".*
+### Fynd 2 - Reflected XSS (High, Medium confidence)
+
+**Risk:** En angripare kan injicera JavaScript som körs i användarens webbläsare, vilket möjliggör session-hijacking eller data-stöld.
+
+**Motiv:** Åtgärden kräver att login-sidan refaktoreras för att HTML-encodera användarinput. Eftersom ASP.NET Razor har inbyggt HTML-encoding som standard, är detta redan partiellt skyddat. Fokuserades på de mer kritiska (Critical) sårbarheterna först.
+
+**Kompenserande kontroll:** ASP.NET Razor HTML-encodar automatiskt output. XSS-attacker kräver också att offret klickar på en speciell länk.
+
+### Fynd 5 - SQL Injection (High, Low confidence)
+
+**Risk:** En angripare kan injicera SQL-kommandon och manipulera databasen.
+
+**Motiv:** Low confidence-nivå indikerar falskt positivt. Kodgranskning visar att UserRepository använder parametriserade queries via Entity Framework, vilket är säkert mot SQL-injection.
+
+**Kompenserande kontroll:** Entity Framework använder automatiskt parametriserade queries för all dataaccessor. Ingen direkt SQL-skrivning förekommer.
