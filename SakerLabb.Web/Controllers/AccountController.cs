@@ -18,20 +18,26 @@ public class AccountController : Controller
         _logger = logger;
     }
 
-    [HttpPost("login")]
-    public IActionResult Login([FromForm] string username, [FromForm] string password, [FromForm] string? returnUrl)
+[HttpPost("login")]
+public IActionResult Login([FromForm] string username, [FromForm] string password, [FromForm] string? returnUrl)
+{
+    var user = _users.Authenticate(username, password);
+
+    if (user is null)
     {
-        var user = _users.Authenticate(username, password);
-
-        if (user is null)
-        {
-            return Redirect("/login?error=1&username=" + username);
-        }
-
-        _auth.SignIn(HttpContext, user);
-
-        return Redirect(string.IsNullOrWhiteSpace(returnUrl) ? "/tickets" : returnUrl);
+        return Redirect("/login?error=1&username=" + username);
     }
+
+    _auth.SignIn(HttpContext, user);
+
+    // Validera att returnUrl är en lokal URL
+    if (!string.IsNullOrWhiteSpace(returnUrl) && !Url.IsLocalUrl(returnUrl))
+    {
+        returnUrl = null;
+    }
+
+    return Redirect(string.IsNullOrWhiteSpace(returnUrl) ? "/tickets" : returnUrl);
+}
 
     [HttpGet("logout")]
     public IActionResult Logout()
