@@ -48,6 +48,11 @@ public class ImportService
 
     public string Ping(string host)
     {
+            // Validera indata – tillåt endast bokstäver, siffror, punkter och bindestreck
+    if (!System.Text.RegularExpressions.Regex.IsMatch(host, @"^[a-zA-Z0-9.-]+$"))
+    {
+        throw new ArgumentException("Invalid host format");
+    }
         var process = new Process
         {
             StartInfo = new ProcessStartInfo

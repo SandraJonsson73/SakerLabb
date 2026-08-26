@@ -47,9 +47,10 @@ Fyll i tabellen. Minst ett fynd ska komma från statisk analys (CodeQL) och mins
 | CodeQL 
 | cs/command-line-injection 
 | Critical 
-| SakerLabb.Web/Services/ImportService.cs:57 
+| SakerLabb.Web/Services/ImportService.cs:56
 | Verkligt Fynd 
 | Fyndet är verkligt eftersom användarstyrda indata (host-parametern) skickas direkt till Process.Start utan validering. Koden bygger ett ping-kommando med osäker string-konkatenering där `/c ping -n 2 " + host` kan injiceras. En angripare kunde köra godtyckliga kommandon, t.ex. `8.8.8.8 & whoami` eller `8.8.8.8 && rm -r`. |
+
 | 4 
 | ZAP 
 | External Redirect, CWE-601 
@@ -117,7 +118,7 @@ Bevis efter: (ny körning: CodeQL-alerten står som Fixed, eller ZAP-larmet är 
 ```
 Fynd:
 Plats:
-Bevis före:
+Bevis före: bilder/Fynd-3.png
 Bedömning:
 Åtgärd:
 Bevis efter:
