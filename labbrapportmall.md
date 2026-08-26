@@ -105,23 +105,23 @@ Använd mönstret nedan per åtgärdat fynd. Varje åtgärd ska gå att spåra t
 ### Åtgärd 1
 
 ```
-Fynd:        (nr och regel-id/alert från tabellen ovan)
-Plats:       (fil och rad, eller URL)
-Bevis före:  (skärmbild eller rapportutdrag som visar fyndet)
-Bedömning:   (verkligt eller falskt positivt, kort motiverat)
-Åtgärd:      (vad du ändrade, med commit-hash)
-Bevis efter: (ny körning: CodeQL-alerten står som Fixed, eller ZAP-larmet är borta ur den nya rapporten)
+Fynd:        Fynd 1 (cs/unsafe-deserialization-untrusted-input)
+Plats:       SakerLabb.Web/Services/ImportService.cs:37
+Bevis före:  bilder/Fynd-1.png
+Bedömning:   Verkligt fynd - TypeNameHandling.All tillät    godtycklig typinstansiering från opålitlig JSON
+Åtgärd:      Tog bort TypeNameHandling.All-inställningen helt. Commit: 20909e2
+Bevis efter: bilder/Fynd-1-Efter.png
 ```
 
 ### Åtgärd 2
 
 ```
-Fynd:
-Plats:
-Bevis före: bilder/Fynd-3.png
-Bedömning:
-Åtgärd:
-Bevis efter:
+Fynd:        Fynd 3 (cs/command-line-injection)
+Plats:       SakerLabb.Web/Services/ImportService.cs:56
+Bevis före:  bilder/Fynd-3.png
+Bedömning:   Verkligt fynd - host-parameter injicerades direkt i ping-kommando
+Åtgärd:      Ändrade till ArgumentList för säker argument-separation. Commit: 9fb0984
+Bevis efter: bilder/Fynd-3-Efter.png
 ```
 
 ### Åtgärd 3
