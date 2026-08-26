@@ -29,12 +29,11 @@ public class ImportService
 
         return document.DocumentElement?.InnerText ?? "";
     }
-
     public object? ImportJson(string json)
     {
         var settings = new JsonSerializerSettings
         {
-            TypeNameHandling = TypeNameHandling.All
+            //TypeNameHandling = TypeNameHandling.All //Bortkommenterad, Säkerhetsfix
         };
 
         return JsonConvert.DeserializeObject(json, settings);
